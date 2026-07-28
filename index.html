@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fueled by Coffee & Poor Decisions</title>
+<style>
+:root{
+  --teal:#00bcd4;
+  --pink:#ff7eb3;
+  --bg:#eef8fb;
+  --text:#233;
+  --accent:#0b8fc4;
+  --green:#1fbf74;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+
+/* page show/hide */
+.page{display:none}
+.page.active{display:block}
+
+/* headers - shared shape, per-destination gradient */
+header.page-header{color:#fff;text-align:center;padding:34px 20px}
+header.page-header h1{margin:0;font-size:1.7em}
+header.page-header h2{margin:6px 0 0;font-weight:normal}
+header.page-header p{margin:6px 0 0;opacity:.9}
+.hdr-home{background:linear-gradient(135deg,var(--teal),var(--pink));padding:28px 20px}
+.hdr-miami{background:linear-gradient(135deg,#00bcd4,#ff7eb3)}
+.hdr-hmc{background:linear-gradient(135deg,#00b8d9,#33cfa5)}
+.hdr-sj{background:linear-gradient(135deg,#0087b8,#18b7c9)}
+.hdr-stt{background:linear-gradient(135deg,#00b8d9,#33cfa5)}
+.hdr-stm{background:linear-gradient(135deg,#00a2d8,#006f9e)}
+
+main{max-width:900px;margin:auto;padding:18px}
+
+/* home menu */
+#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:18px;max-width:900px;margin:auto}
+#menu button{padding:16px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+#menu button:active{opacity:.85}
+.home-intro{text-align:center;color:#567;padding:10px 20px 0}
+
+/* shared cards */
+.card{background:#fff;border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.card h2{color:#00769c;margin-top:0}
+.tip{background:#f4fbfd;border-left:5px solid var(--teal);padding:12px;border-radius:8px;margin-top:10px}
+.callout{background:#f2fbff;border-left:5px solid #00a2d8;padding:12px 16px;border-radius:8px}
+ul{padding-left:22px}
+
+/* buttons / links */
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;margin:6px 6px 0 0;border:none;font-size:14px;cursor:pointer}
+
+/* progress route bar */
+.progress{background:#fff;border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.progress h3{margin-top:0;text-align:center}
+.route{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.route span{padding:8px 12px;border-radius:20px;background:#dceff5;font-weight:bold;cursor:pointer}
+.route .current{background:var(--green)!important;color:#fff;cursor:default}
+
+/* bottom nav */
+.nav-row{display:flex;justify-content:space-between;margin-top:30px;flex-wrap:wrap;gap:10px}
+.nav-row .btn{margin:0}
+
+/* restaurant grid */
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 0 10px}
+.stat{background:#fff;padding:10px 18px;border-radius:20px;box-shadow:0 2px 6px #bbb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.badge{background:#ffe7f2;border-radius:20px;padding:4px 10px;display:inline-block;font-size:.85em;margin-bottom:6px}
+
+/* accordion (St Thomas) */
+details{margin:8px 0}
+summary{font-weight:bold;cursor:pointer}
+
+footer.page-footer{text-align:center;color:#666;padding:24px}
+</style>
+</head>
+<body>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+<!-- ============ HOME ============ -->
+<section class="page active" id="home">
+<header class="page-header hdr-home">
+<h1>☕ Fueled by Coffee & Poor Decisions</h1>
+<p>Carnival Magic • October 2026</p>
+</header>
+<div class="card" style="max-width:900px;margin:12px auto;">
+<h2 style="text-align:center">📜 Our Travel Rules</h2>
+<ul style="list-style:none;padding-left:0">
+<li style="margin:10px 0">☕ Coffee is never optional.</li>
+<li style="margin:10px 0">🍽️ Life is too short for mediocre food.</li>
+<li style="margin:10px 0">🌱 If there's an outstanding vegan restaurant, we go there.</li>
+<li style="margin:10px 0">🌶️ When in doubt, order the spicy thing.</li>
+<li style="margin:10px 0">🛍️ Buy from local artists whenever possible.</li>
+<li style="margin:10px 0">🌊 If we can get in the ocean, we're getting in the ocean.</li>
+<li style="margin:10px 0">🍨 Every port deserves dessert.</li>
+</ul>
+</div>
+<div id="menu">
+<button onclick="showPage('travel')">✈️ Flights</button>
+<button onclick="showPage('miami-adventure')">🦩 Miami</button>
+<button onclick="showPage('miami-restaurants')">🍽 Miami Restaurants</button>
+<button onclick="showPage('half-moon-cay')">🏝 Half Moon Cay</button>
+<button onclick="showPage('san-juan')">🇵🇷 San Juan</button>
+<button onclick="showPage('st-maarten')">🇸🇽 St. Maarten</button>
+<button onclick="showPage('st-thomas')">🇻🇮 St. Thomas</button>
+</div>
+</section>
+
+<!-- ============ FLIGHTS / TRAVEL DAY ============ -->
+<section class="page" id="travel">
+<header class="page-header hdr-home">
+<h1>✈️ Travel Day</h1>
+<h2>Flight Info</h2>
+<p>Conf #: E7W5GJ</p>
+</header>
+<main>
+
+<div class="card">
+<h2>🛫 Outbound — Thu, Oct 1, 2026</h2>
+<p><strong>Flight 347</strong> &nbsp;BNA → FLL</p>
+<div class="tip">
+<b>Departs:</b> Nashville International Airport (BNA) — 11:16 AM<br>
+<b>Arrives:</b> Fort Lauderdale-Hollywood International (FLL) — 2:27 PM<br>
+<b>Flight Time:</b> 2 hrs 11 mins
+</div>
+<p>Check-in opens 11:16 AM, Wed Sep 30, 2026.</p>
+</div>
+
+<div class="card">
+<h2>🏨 Hotel — Miami</h2>
+<p><strong>citizenM Miami Worldcenter</strong></p>
+<div class="tip">
+<b>Check-in:</b> Oct 1, 2026<br>
+<b>Check-out:</b> Oct 3, 2026<br>
+<b>Total:</b> US$415.84 — <span style="color:#1fbf74;font-weight:bold">Confirmed</span>
+</div>
+</div>
+
+<div class="card">
+<h2>🛬 Return — Sun, Oct 11, 2026</h2>
+<p><strong>Flight 1934</strong> &nbsp;FLL → BNA</p>
+<div class="tip">
+<b>Departs:</b> Fort Lauderdale-Hollywood International (FLL) — 3:45 PM<br>
+<b>Arrives:</b> Nashville International Airport (BNA) — 5:05 PM<br>
+<b>Flight Time:</b> 2 hrs 20 mins
+</div>
+<p>Check-in opens 3:45 PM, Sat Oct 10, 2026.</p>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+<a class="btn" onclick="showPage('miami-adventure')">Next: Miami ➡</a>
+</div>
+
+</main>
+</section>
+
+<!-- ============ MIAMI ADVENTURE ============ -->
+<section class="page" id="miami-adventure">
+<header class="page-header hdr-miami">
+<h1>☕ Fueled by Coffee & Poor Decisions</h1>
+<h2>🦩 Miami Adventure Guide</h2>
+<p>Before You Board Carnival Magic</p>
+</header>
+<main>
+
+<div class="progress">
+<h3>🗺️ Cruise Stops</h3>
+<div class="route">
+<span onclick="showPage('home')">🏠 Home</span>
+<span class="current">🦩 Miami</span>
+<span onclick="showPage('miami-restaurants')">🍽 Miami Restaurants</span>
+<span onclick="showPage('half-moon-cay')">🏝️ Half Moon Cay</span>
+<span onclick="showPage('san-juan')">🇵🇷 San Juan</span>
+<span onclick="showPage('st-maarten')">🇸🇽 St. Maarten</span>
+<span onclick="showPage('st-thomas')">🇻🇮 St. Thomas</span>
+</div>
+</div>
+
+<div class="card">
+<h2>🗺️ Choose Your Adventure</h2>
+<div class="tip">Mix and match anything that sounds fun. This day is about exploring Miami at your own pace.</div>
+</div>
+
+<div class="card">
+<h2>📚 Bookshop Crawl</h2>
+<ul>
+<li>📖 Books & Books</li>
+<li>📚 Posman Books</li>
+<li>💕 Steamy Lit</li>
+<li>🎨 Dalé Zine</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🌀 Weird & Wonderful</h2>
+<ul>
+<li>🪞 Paradox Museum</li>
+<li>🎭 Museum of Illusions</li>
+<li>💡 Superblue Miami</li>
+<li>🎨 Museum of Graffiti</li>
+<li>🍦 Museum of Ice Cream</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🌴 Hidden Gems</h2>
+<ul>
+<li>🌿 Plant the Future</li>
+<li>🎨 Wynwood Walls</li>
+<li>🌅 Maurice A. Ferré Park</li>
+<li>🌊 Bayfront Park</li>
+<li>🛍️ Bayside Marketplace</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>☕ Coffee Stops</h2>
+<ul>
+<li>Panther Coffee</li>
+<li>Pura Vida Miami</li>
+<li>AVO Miami</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🧲 Magnet Hunt</h2>
+<p>Before boarding, pick up a Miami magnet at Bayside Marketplace or one of the souvenir shops around Bayfront Park.</p>
+</div>
+
+<div class="card">
+<h2>📸 Photo Mission</h2>
+<ul>
+<li>Wynwood murals</li>
+<li>Bayside waterfront</li>
+<li>Palm trees along Biscayne Bay</li>
+<li>Colorful streets around Wynwood</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🍽️ Then...</h2>
+<p>Continue to your Miami Restaurant Guide to choose coffee, lunch, dinner, or dessert before embarkation.</p>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+<a class="btn" onclick="showPage('miami-restaurants')">Next: Miami Restaurants ➡</a>
+</div>
+
+</main>
+<footer class="page-footer"><em>"Find a great book. Drink good coffee. Make poor decisions (the fun kind)." ☕</em></footer>
+</section>
+
+<!-- ============ MIAMI RESTAURANTS ============ -->
+<section class="page" id="miami-restaurants">
+<header class="page-header hdr-miami">
+<h1>🦩 Miami Restaurant Guide</h1>
+<p><b>Fueled by Coffee & Poor Decisions</b></p>
+<p><i>"Vacation calories don't count."</i></p>
+</header>
+<main>
+
+<div class="progress">
+<h3>🗺️ Cruise Stops</h3>
+<div class="route">
+<span onclick="showPage('home')">🏠 Home</span>
+<span onclick="showPage('miami-adventure')">🦩 Miami</span>
+<span class="current">🍽 Miami Restaurants</span>
+<span onclick="showPage('half-moon-cay')">🏝️ Half Moon Cay</span>
+<span onclick="showPage('san-juan')">🇵🇷 San Juan</span>
+<span onclick="showPage('st-maarten')">🇸🇽 St. Maarten</span>
+<span onclick="showPage('st-thomas')">🇻🇮 St. Thomas</span>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat">🍽 17 Favorites</div>
+<div class="stat">🌱 Every stop has vegan options</div>
+<div class="stat">🌿 6 Fully Vegan</div>
+<div class="stat">🏨 Based from citizenM Miami Worldcenter</div>
+</div>
+
+<div class="grid">
+<div class="card"><div class="badge">⭐ Walkable</div><h3>Pura Vida Miami</h3><p><b>☕ Coffee</b><br>🍽 Healthy café<br>💲 $$<br>📍 From citizenM: 🚶 10–12 min walk • 🚗 3 min Uber<br>🌱 Vegan Score: 🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Avocado Toast</p><p>Fresh, bright breakfast.</p></div>
+<div class="card"><div class="badge">🌱 Fully Vegan</div><h3>AVO Miami</h3><p><b>☕ Coffee</b><br>🍽 100% Vegan<br>💲 $$<br>📍 From citizenM: 🚶 18 min walk • 🚗 6 min Uber<br>🌱 Vegan Score: 🌱🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Avo Toast</p><p>Creative plant-based café.</p></div>
+<div class="card"><div class="badge">❤️ Local Favorite</div><h3>Panther Coffee</h3><p><b>☕ Coffee</b><br>🍽 Coffee<br>💲 $<br>📍 From citizenM: 🚶 12 min walk • 🚗 4 min Uber<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Cold Brew</p><p>A Miami institution.</p></div>
+<div class="card"><div class="badge">🥐 Brunch</div><h3>Café Bastille</h3><p><b>🍳 Breakfast</b><br>🍽 French<br>💲 $$<br>📍 From citizenM: 🚶 18 min walk • 🚗 6 min Uber<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Croissant Benedict</p><p>Beautiful brunch.</p></div>
+<div class="card"><div class="badge">🌱 Fully Vegan</div><h3>Love Life Café</h3><p><b>🍳 Breakfast</b><br>🍽 100% Vegan<br>💲 $$<br>📍 From citizenM: 🚶 9 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Breakfast Burrito</p><p>Comfort food done vegan.</p></div>
+<div class="card"><div class="badge">🌴</div><h3>Greenstreet Café</h3><p><b>🍳 Breakfast</b><br>🍽 American<br>💲 $$<br>📍 From citizenM: 🚶 15 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Pancakes</p><p>Classic Miami patio.</p></div>
+<div class="card"><div class="badge">🏆 Top Pick</div><h3>Motek</h3><p><b>🥪 Lunch</b><br>🍽 Mediterranean<br>💲 $$<br>📍 From citizenM: 🚶 16 min walk • 🚗 5 min Uber<br>🌱 Vegan Score: 🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Arayes</p><p>Outstanding flavors.</p></div>
+<div class="card"><div class="badge">👥</div><h3>Julia & Henry's</h3><p><b>🥪 Lunch</b><br>🍽 Food Hall<br>💲 $$<br>📍 From citizenM: 🚶 8 min walk • 🚗 2 min Uber<br>🌱 Vegan Score: 🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Mix & Match</p><p>Many vegan vendors.</p></div>
+<div class="card"><div class="badge">🍕</div><h3>Mister O1</h3><p><b>🥪 Lunch</b><br>🍽 Pizza<br>💲 $$<br>📍 From citizenM: 🚶 9 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Star Pizza</p><p>Vegan cheese available.</p></div>
+<div class="card"><div class="badge">🌱</div><h3>PLANTA Queen</h3><p><b>🍽 Dinner</b><br>🍽 100% Plant-Based<br>💲 $$$<br>📍 From citizenM: 🚶 10 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Bang Bang Broccoli</p><p>Upscale vegan dining.</p></div>
+<div class="card"><div class="badge">💕</div><h3>Mandolin</h3><p><b>🍽 Dinner</b><br>🍽 Greek<br>💲 $$$<br>📍 From citizenM: 🚶 12 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Mezze</p><p>Romantic courtyard.</p></div>
+<div class="card"><div class="badge">🍛</div><h3>Bombay Darbar</h3><p><b>🍽 Dinner</b><br>🍽 Indian<br>💲 $$<br>📍 From citizenM: 🚶 15 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Vegetable Korma</p><p>Excellent vegan menu.</p></div>
+<div class="card"><div class="badge">🇨🇺</div><h3>Vegan Cuban Cuisine</h3><p><b>🌱 Vegan</b><br>🍽 100% Vegan<br>💲 $$<br>📍 From citizenM: 🚶 12 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Vaca Frita</p><p>Unique Cuban flavors.</p></div>
+<div class="card"><div class="badge">🌊</div><h3>Full Bloom Vegan</h3><p><b>🌱 Vegan</b><br>🍽 100% Vegan<br>💲 $$$<br>📍 From citizenM: 🚶 18 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Crab Cakes</p><p>Waterfront elegance.</p></div>
+<div class="card"><div class="badge">🥐</div><h3>L'Artisane</h3><p><b>🍰 Dessert</b><br>🍽 100% Vegan<br>💲 $$<br>📍 From citizenM: 🚶 18 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱🌱🌱<br>🍴 <b>Must Try:</b> Croissant</p><p>Award-winning pastries.</p></div>
+<div class="card"><div class="badge">🍨</div><h3>Azucar</h3><p><b>🍰 Dessert</b><br>🍽 Ice Cream<br>💲 $<br>📍 From citizenM: 🚶 14 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Abuela Maria</p><p>Vegan flavors available.</p></div>
+<div class="card"><div class="badge">🍪</div><h3>Night Owl Cookies</h3><p><b>🍰 Dessert</b><br>🍽 Dessert<br>💲 $<br>📍 From citizenM: 🚶 10 min Uber • 🚗 —<br>🌱 Vegan Score: 🌱🌱🌱<br>🍴 <b>Must Try:</b> Chocolate Chip</p><p>Late-night treat.</p></div>
+</div>
+
+<div class="card">
+<h2>🏆 Quick Awards</h2>
+<p>Best Coffee: Panther Coffee • Best Brunch: Café Bastille • Best Lunch: Motek • Best Dinner: PLANTA Queen • Hidden Gem: Vegan Cuban Cuisine</p>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('miami-adventure')">⬅ Miami</a>
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+<a class="btn" onclick="showPage('half-moon-cay')">Next: Half Moon Cay ➡</a>
+</div>
+
+</main>
+</section>
+
+<!-- ============ HALF MOON CAY ============ -->
+<section class="page" id="half-moon-cay">
+<header class="page-header hdr-hmc">
+<h1>🏝️ Fueled by Coffee & Poor Decisions</h1>
+<h2>RelaxAway, Half Moon Cay</h2>
+<p>Carnival Magic • October 2026</p>
+</header>
+<main>
+
+<div class="progress">
+<h3>🗺️ Cruise Stops</h3>
+<div class="route">
+<span onclick="showPage('home')">🏠 Home</span>
+<span onclick="showPage('miami-adventure')">🦩 Miami</span>
+<span onclick="showPage('miami-restaurants')">🍽 Miami Restaurants</span>
+<span class="current">🏝️ Half Moon Cay</span>
+<span onclick="showPage('san-juan')">🇵🇷 San Juan</span>
+<span onclick="showPage('st-maarten')">🇸🇽 St. Maarten</span>
+<span onclick="showPage('st-thomas')">🇻🇮 St. Thomas</span>
+</div>
+</div>
+
+<div class="card">
+<h2>🌞 Before You Leave the Ship</h2>
+<ul>
+<li>🎟️ Bring your cabana reservation information.</li>
+<li>💳 Don't forget your Sail &amp; Sign card.</li>
+<li>🧴 Apply sunscreen before you leave the ship.</li>
+<li>📱 Charge your phone for photos.</li>
+<li>🏖️ <strong>Check in for your cabana at the Cabana Check-In near the end of the pier.</strong></li>
+<li>💧 Bring a reusable water bottle if you'd like one for the walk.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🧭 Today's Adventure</h2>
+<p><em>Today's goal is simple: relax.</em></p>
+<ul>
+<li>🚢 Walk off the ship.</li>
+<li>🏖️ Find your beach cabana.</li>
+<li>☕ Grab a coffee if you'd like.</li>
+<li>🌊 Swim, float, or simply enjoy the beach.</li>
+<li>🍔 Visit the island barbecue when you're hungry.</li>
+<li>📸 Take a few beach photos.</li>
+<li>🚢 Head back to the ship with plenty of time.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🏖️ Your Cabana</h2>
+
+<div class="tip">
+<b>✅ First Stop:</b> Before heading to your cabana, check in at the <b>Cabana Check-In</b> located near the end of the pier. They'll tell you your cabana number and direct you to its location.
+</div>
+
+<div class="tip">
+Beach cabana location will be assigned onboard. If you're in the Lime Beach area, you're close to a beautiful stretch of beach and convenient tram access.
+</div>
+</div>
+
+<div class="card">
+<h2>☕ Coffee & Cold Drinks</h2>
+<p>We'll add the closest coffee and drink locations once we verify the current island layout.</p>
+</div>
+
+<div class="card">
+<h2>🍔 Island Barbecue</h2>
+<p>Enjoy lunch whenever you're ready. We'll include the menu and nearby seating in the finished guide.</p>
+</div>
+
+<div class="card">
+<h2>🚋 Getting Around</h2>
+<p>Use the tram whenever it saves walking. It's especially helpful if your cabana ends up farther down the beach.</p>
+</div>
+
+<div class="card">
+<h2>🌴 Optional Things to See</h2>
+<ul>
+<li>📸 Beach swings</li>
+<li>🦩 Flamingo viewing area</li>
+<li>🌊 Scenic shoreline walk (only as far as you're comfortable)</li>
+<li>🏝️ Quiet places to relax with ocean views</li>
+</ul>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('miami-restaurants')">⬅ Miami Restaurants</a>
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+<a class="btn" onclick="showPage('san-juan')">Next: San Juan ➡</a>
+</div>
+
+</main>
+</section>
+
+<!-- ============ SAN JUAN ============ -->
+<section class="page" id="san-juan">
+<header class="page-header hdr-sj">
+<h1>☕ Fueled by Coffee & Poor Decisions</h1>
+<h2>🇵🇷 San Juan</h2>
+<p>Carnival Magic • October 2026</p>
+</header>
+<main>
+
+<div class="progress">
+<h3>🗺️ Cruise Stops</h3>
+<div class="route">
+<span onclick="showPage('home')">🏠 Home</span>
+<span onclick="showPage('miami-adventure')">🦩 Miami</span>
+<span onclick="showPage('miami-restaurants')">🍽 Miami Restaurants</span>
+<span onclick="showPage('half-moon-cay')">🏝️ Half Moon Cay</span>
+<span class="current">🇵🇷 San Juan</span>
+<span onclick="showPage('st-maarten')">🇸🇽 St. Maarten</span>
+<span onclick="showPage('st-thomas')">🇻🇮 St. Thomas</span>
+</div>
+</div>
+
+<div class="card">
+<h2>🧭 Today's Adventure</h2>
+<p><em>Today isn't about checking boxes.<br>It's about good coffee, great food, beautiful streets, and making memories.</em></p>
+<ul>
+<li>🚢 Explore Old San Juan</li>
+<li>☕ Start with Café Cuatro Sombras</li>
+<li>🛍 Browse artisan shops & local coffee</li>
+<li>🍽 Pick whichever lunch sounds best</li>
+<li>📸 Wander Paseo de la Princesa</li>
+<li>🍹 Finish with a piña colada (optional)</li>
+<li><strong>🚢 Start heading back toward the ship around 2:45 PM</strong></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>☕ Café Cuatro Sombras</h2>
+<div class="tip"><b>⭐ Why we picked it:</b> One of Puerto Rico's best local coffee roasters.</div>
+<p><b>🥐 Don't miss:</b> Mallorca pastry • Cortadito • Fresh coffee beans</p>
+<p><b>🚶 Next stop:</b> About a 5-minute walk to The Poet's Passage.</p>
+<a class="btn" href="https://maps.google.com/?q=Cafe+Cuatro+Sombras+San+Juan+Puerto+Rico" target="_blank" rel="noopener">📍 Google Maps</a>
+<a class="btn" href="https://cuatrosombras.com/" target="_blank" rel="noopener">☕ Website</a>
+</div>
+
+<div class="card">
+<h2>🛍 Shopping</h2>
+<ul>
+<li>The Poet's Passage — <a href="https://maps.google.com/?q=The+Poets+Passage+Old+San+Juan" target="_blank" rel="noopener">Maps</a></li>
+<li>Puerto Rico Art & Crafts — <a href="https://maps.google.com/?q=Puerto+Rico+Art+and+Crafts+Old+San+Juan" target="_blank" rel="noopener">Maps</a></li>
+<li>Ole Curiosidades — <a href="https://maps.google.com/?q=Ole+Curiosidades+Old+San+Juan" target="_blank" rel="noopener">Maps</a></li>
+</ul>
+<p><b>🚶 Next stop:</b> About a 5-minute walk to lunch.</p>
+</div>
+
+<div class="card">
+<h2>🍽 Lunch Options</h2>
+<p><b>🌱 Café Berlin</b><br>Must Try: Vegan mofongo & fresh juice.<br>
+<a class="btn" href="https://maps.google.com/?q=Cafe+Berlin+Old+San+Juan" target="_blank" rel="noopener">📍 Maps</a>
+<a class="btn" href="https://www.cafeberlinpr.com/" target="_blank" rel="noopener">🍽 View Menu</a></p>
+<p><b>🇵🇷 Raíces</b><br>Must Try: Mofongo & pernil.<br>
+<a class="btn" href="https://maps.google.com/?q=Raices+Old+San+Juan" target="_blank" rel="noopener">📍 Maps</a>
+<a class="btn" href="https://www.restauranteraices.com/" target="_blank" rel="noopener">🍽 View Menu</a></p>
+<p><b>🥗 Verde Mesa</b><br>Must Try: Seasonal specialties.<br>
+<a class="btn" href="https://maps.google.com/?q=Verde+Mesa+Old+San+Juan" target="_blank" rel="noopener">📍 Maps</a>
+<a class="btn" href="https://www.verdemesapr.com/" target="_blank" rel="noopener">🍽 View Menu</a></p>
+</div>
+
+<div class="card">
+<h2>📸 Paseo de la Princesa</h2>
+<div class="tip"><b>📷 Photo tip:</b> Walk toward the Raíces Fountain for beautiful harbor views.</div>
+<p><b>🚶 Next stop:</b> About a 6-minute walk to Barrachina.</p>
+<a class="btn" href="https://maps.google.com/?q=Paseo+de+la+Princesa+San+Juan" target="_blank" rel="noopener">📍 Google Maps</a>
+</div>
+
+<div class="card">
+<h2>🍹 Barrachina</h2>
+<div class="tip"><b>⭐ Why stop?</b> Famous for its claim to the original Piña Colada.</div>
+<p><b>Must try:</b> Original Piña Colada.</p>
+<a class="btn" href="https://maps.google.com/?q=Barrachina+Old+San+Juan" target="_blank" rel="noopener">📍 Maps</a>
+<a class="btn" href="https://barrachina.com/menu/" target="_blank" rel="noopener">🍽 View Menu</a>
+</div>
+
+<div class="card">
+<h2>🚢 Before Heading Back</h2>
+<ul>
+<li>🕝 Start walking back around <b>2:45 PM</b></li>
+<li>🧴 Sunscreen</li>
+<li>💧 Water bottle</li>
+<li>🔋 Portable charger</li>
+<li>👟 Comfortable walking shoes</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>✨ If You're Feeling Up to a Little More...</h2>
+<p>These are all close to your planned route and easy to skip if you're ready to head back.</p>
+<ul>
+<li><b>Plaza de Armas</b> – A shaded square with benches that's great for a short rest.
+<br><a class="btn" href="https://maps.google.com/?q=Plaza+de+Armas+Old+San+Juan" target="_blank" rel="noopener">📍 Google Maps</a></li><br>
+<li><b>Calle de la Fortaleza (Umbrella Street)</b> – A colorful photo stop just a few blocks away.
+<br><a class="btn" href="https://maps.google.com/?q=Calle+de+la+Fortaleza+Old+San+Juan" target="_blank" rel="noopener">📍 Google Maps</a></li><br>
+<li><b>San Juan Gate</b> – Historic city gate with beautiful harbor views and relatively easy access.
+<br><a class="btn" href="https://maps.google.com/?q=San+Juan+Gate+Puerto+Rico" target="_blank" rel="noopener">📍 Google Maps</a></li><br>
+<li><b>Benches Along Paseo de la Princesa</b> – If you need a break, there are plenty of shaded places to sit while still enjoying the scenery.</li>
+</ul>
+<div class="tip"><b>Mobility Tip:</b> Old San Juan's blue cobblestone streets can be uneven. Taking your time and using the flatter streets around the plazas and Paseo can make for a more comfortable day.</div>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('half-moon-cay')">⬅ Half Moon Cay</a>
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+<a class="btn" onclick="showPage('st-maarten')">Next: St. Maarten ➡</a>
+</div>
+
+</main>
+</section>
+
+<!-- ============ ST THOMAS ============ -->
+<section class="page" id="st-thomas">
+<header class="page-header hdr-stt">
+<h1>☕ Fueled by Coffee &amp; Poor Decisions</h1>
+<h2>🇻🇮 St. Thomas</h2>
+<p>Carnival Magic • October 2026</p>
+</header>
+<main>
+
+<div class="progress">
+<h3>🗺️ Cruise Stops</h3>
+<div class="route">
+<span onclick="showPage('home')">🏠 Home</span>
+<span onclick="showPage('miami-adventure')">🦩 Miami</span>
+<span onclick="showPage('miami-restaurants')">🍽 Miami Restaurants</span>
+<span onclick="showPage('half-moon-cay')">🏝️ Half Moon Cay</span>
+<span onclick="showPage('san-juan')">🇵🇷 San Juan</span>
+<span onclick="showPage('st-maarten')">🇸🇽 St. Maarten</span>
+<span class="current">🇻🇮 St. Thomas</span>
+</div>
+</div>
+
+<div class="card" id="stthomas">
+<h2>🇻🇮 St. Thomas</h2>
+<p><strong>Today's Adventure:</strong> Relax at Magens Bay first. Everything else is optional.</p>
+<p><strong>Game Plan:</strong> 🚖 Taxi to Magens Bay → 🌊 Beach time → 🍽 Lunch → ☕ Coffee → 🛍 Shopping → 🧲 Magnet Hunt → 🚢 Return to Carnival Magic.</p>
+<details open><summary><strong>⏰ Port Information</strong></summary>
+<ul>
+<li>Arrive: 7:00 AM</li>
+<li>Depart: 4:00 PM</li>
+<li>Suggested return: 2:45–3:00 PM</li>
+<li>Currency: U.S. Dollar</li>
+<li>Language: English</li>
+</ul>
+</details>
+<details><summary><strong>🎒 Before You Leave the Ship</strong></summary>
+<ul>
+<li>Sail &amp; Sign Card</li>
+<li>Photo ID</li>
+<li>Beach towels</li>
+<li>Reef-safe sunscreen</li>
+<li>Water bottle</li>
+<li>Cash for taxis &amp; beach admission</li>
+<li>Medications</li>
+</ul>
+</details>
+<details><summary><strong>🚖 Port Logistics</strong></summary>
+<p>Dock at Havensight. Taxi to Magens Bay (15–20 minutes). Ask for a private taxi quote for four people. Return taxis are usually available at the beach.</p>
+</details>
+<details open><summary><strong>🍽️ Lunch Options</strong></summary>
+<h3>🏖️ Havensight (Recommended)</h3>
+<ul>
+<li>Tap &amp; Still – <a href="https://tapandstill.com" target="_blank" rel="noopener">Menu/Website</a></li>
+<li>Barefoot Buddha – <a href="https://barefootbuddhavi.com" target="_blank" rel="noopener">Website</a></li>
+<li>The Smoking Rooster</li>
+<li>Beni Iguana's Sushi</li>
+<li>Pizza Amore</li>
+</ul>
+<h3>🏛️ Charlotte Amalie (If you decide that day)</h3>
+<ul>
+<li>Amalia Café – <a href="https://www.amaliacafe.com" target="_blank" rel="noopener">Menu</a></li>
+<li>Pita Express – <a href="https://www.pitaexpressvi.com" target="_blank" rel="noopener">Website</a></li>
+<li>Greengo's Caribbean Cantina – <a href="https://greengoscantina.com" target="_blank" rel="noopener">Website</a></li>
+</ul>
+</details>
+<details><summary><strong>☕ Coffee Stop</strong></summary>
+<p>Barefoot Buddha (Havensight) or Amalia Café if you're downtown.</p>
+</details>
+<details><summary><strong>🍦 Sweet Treat</strong></summary>
+<p>Look for local ice cream or gelato with dairy-free options.</p>
+</details>
+<details><summary><strong>🥃 Josh's Local Pour</strong></summary>
+<p>Look for Cruzan Rum at duty-free shops.</p>
+</details>
+<details><summary><strong>🧲 Magnet Mission</strong></summary>
+<p>Find a St. Thomas or Magens Bay magnet.</p>
+</details>
+<details><summary><strong>🛍️ Shopping</strong></summary>
+<ul>
+<li>Rum</li>
+<li>Hot sauces &amp; spices</li>
+<li>Souvenirs</li>
+<li>Jewelry</li>
+</ul>
+</details>
+<details><summary><strong>📸 Best Photo Stops</strong></summary>
+<ul>
+<li>Magens Bay overlook</li>
+<li>Beach shoreline</li>
+<li>Havensight harbor</li>
+<li>Paradise Point (optional)</li>
+</ul>
+</details>
+<details><summary><strong>💡 Port Tips</strong></summary>
+<ul>
+<li>Carry small bills for taxis and tips.</li>
+<li>Bring reef-safe sunscreen and water.</li>
+<li>Allow plenty of time to return before all aboard.</li>
+</ul>
+</details>
+<details><summary><strong>🚠 Optional</strong></summary>
+<p>If everyone feels up to it, ride the Paradise Point Skyride.</p>
+</details>
+<details open><summary><strong>❤️ Today's Favorite Memory</strong></summary>
+<p>______________________________________________________</p>
+</details>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('st-maarten')">⬅ St. Maarten</a>
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+</div>
+
+</main>
+</section>
+
+<!-- ============ ST MAARTEN ============ -->
+<section class="page" id="st-maarten">
+<header class="page-header hdr-stm">
+<h1>☕ Fueled by Coffee & Poor Decisions</h1>
+<h2>🇸🇽 St. Maarten (Philipsburg)</h2>
+<p>Carnival Magic • October 2026</p>
+</header>
+<main>
+
+<div class="progress">
+<h3>🗺️ Cruise Stops</h3>
+<div class="route">
+<span onclick="showPage('home')">🏠 Home</span>
+<span onclick="showPage('miami-adventure')">🦩 Miami</span>
+<span onclick="showPage('miami-restaurants')">🍽 Miami Restaurants</span>
+<span onclick="showPage('half-moon-cay')">🏝️ Half Moon Cay</span>
+<span onclick="showPage('san-juan')">🇵🇷 San Juan</span>
+<span class="current">🇸🇽 St. Maarten</span>
+<span onclick="showPage('st-thomas')">🇻🇮 St. Thomas</span>
+</div>
+</div>
+
+<div class="card">
+<h2>⏰ Port Times</h2>
+<p><strong>Ship in Port:</strong> 8:00 AM – 5:00 PM</p>
+<p><strong>Sea Trek Departure:</strong> 10:00 AM</p>
+<p><strong>Recommended All Aboard:</strong> 4:30 PM</p>
+</div>
+
+<div class="card">
+<h2>🌊 Sea Trek Adventure</h2>
+<p><strong>Duration:</strong> Approximately 2.5 hours &nbsp; | &nbsp; <strong>Activity:</strong> Moderate &nbsp; | &nbsp; <strong>Minimum Age:</strong> 8 years</p>
+<p>Your excursion begins with a short boat ride from Bobby's Marina to the Sea Trek platform. After a safety briefing, you'll be fitted with a special helmet that continuously supplies fresh air so you can breathe normally without scuba certification.</p>
+<p>You'll descend about 20 feet to the ocean floor and follow a handrail through an underwater trail surrounded by tropical fish, coral formations, and fun underwater props including cannons, a submarine, a helicopter, and King Neptune.</p>
+<p>While other guests complete the underwater walk, you'll have time to snorkel in the clear Caribbean water.</p>
+<div class="callout">
+<strong>Bring:</strong>
+<ul>
+<li>Swimsuit</li>
+<li>Towel from the ship</li>
+<li>Reef-safe sunscreen</li>
+<li>Water shoes (recommended)</li>
+<li>Sunglasses</li>
+</ul>
+<strong>Photo Tip:</strong> Phones and cameras aren't permitted underwater, so professional photos are available for purchase.
+</div>
+</div>
+
+<div class="card">
+<h2>🚶 After the Excursion</h2>
+<p>Return to the cruise terminal and take the short walk into Philipsburg. The shopping district is easy to explore on foot.</p>
+</div>
+
+<div class="card">
+<h2>🛍 Shopping Guide</h2>
+<h3>Front Street</h3>
+<p>The main shopping street featuring souvenir shops, Caribbean gifts, jewelry stores, local rum, Dutch treats, clothing, and plenty of places to find your St. Maarten magnet.</p>
+
+<h3>Old Street</h3>
+<p>A colorful pedestrian street lined with boutique shops, murals, umbrellas overhead, and some of the best photo opportunities in town.</p>
+
+<h3>Boardwalk</h3>
+<p>Relax with a coffee, enjoy Great Bay Beach, or stop for lunch while watching the cruise ships in the harbor.</p>
+
+<h3>🧲 Magnet Hunt</h3>
+<p>Look for locally made magnets before heading back toward the ship. Souvenir shops on Front Street usually have the largest selection.</p>
+</div>
+
+<div class="card">
+<h2>☕ Coffee & Lunch</h2>
+<p><strong>Coffee:</strong> Grab a drink at one of the cafés along the Boardwalk before shopping.</p>
+<p><strong>Lunch Picks:</strong></p>
+<ul>
+<li>🌱 Freedom Fighter's Ital Shack</li>
+<li>🌱 Beirut SXM</li>
+<li>🍔 Topper's Restaurant</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>📸 Best Photo Stops</h2>
+<ul>
+<li>Great Bay Beach</li>
+<li>Philipsburg Boardwalk</li>
+<li>Old Street umbrellas</li>
+<li>Cruise ships from the waterfront</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🚢 Heading Back</h2>
+<p>Start making your way back by 4:00 PM so you can browse a few final shops and return to Carnival Magic well before all aboard.</p>
+</div>
+
+<div class="nav-row">
+<a class="btn" onclick="showPage('san-juan')">⬅ San Juan</a>
+<a class="btn" onclick="showPage('home')">🏠 Home</a>
+<a class="btn" onclick="showPage('st-thomas')">Next: St. Thomas ➡</a>
+</div>
+
+</main>
+<footer class="page-footer"><em>"The best souvenirs aren't the things you buy—they're the stories you'll tell when you get home."</em></footer>
+</section>
+
+</body>
+</html>
